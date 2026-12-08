@@ -7,17 +7,19 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  Loader2,
   Mail,
   MapPin,
   MessageSquare,
+  Phone,
 } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { DURATION, EASE_ARCHITECTURAL } from "@/components/motion/constants";
 import { HairlineDivider } from "@/components/motion/HairlineDivider";
 import { MaskedReveal } from "@/components/motion/MaskedReveal";
 import { SITE_CONFIG } from "@/data/site";
+import { leadSchema, type LeadFormValues } from "@/lib/lead-schema";
 import { cn } from "@/lib/utils";
 
 const BUSINESS_TYPES = [
@@ -29,39 +31,19 @@ const BUSINESS_TYPES = [
   "Automation & Webhook Integration",
 ] as const;
 
-const contactSchema = z.object({
-  name: z
-    .string()
-    .trim()
-    .min(2, "Please enter your full name (at least 2 characters)."),
-  phone: z
-    .string()
-    .trim()
-    .min(7, "Please enter a valid phone or WhatsApp number."),
-  businessType: z
-    .string()
-    .trim()
-    .min(1, "Please select what we are building together."),
-  requirement: z
-    .string()
-    .trim()
-    .min(10, "Please share a few lines about your workflow or goal."),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
-
 export function Contact() {
-  const [submittedData, setSubmittedData] = useState<ContactFormValues | null>(
+  const [submittedData, setSubmittedData] = useState<LeadFormValues | null>(
     null,
   );
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const {
     register,
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<ContactFormValues>({
-    resolver: zodResolver(contactSchema),
+  } = useForm<LeadFormValues>({
+    resolver: zodResolver(leadSchema),
     defaultValues: {
       name: "",
       phone: "",
@@ -70,11 +52,40 @@ export function Contact() {
     },
   });
 
-  const onSubmit = (values: ContactFormValues) => {
-    setSubmittedData(values);
+  const onSubmit = async (values: LeadFormValues) => {
+    setSubmitError(null);
+
+    try {
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(values),
+      });
+
+      const payload = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !payload?.success) {
+        setSubmitError(
+          payload?.error ||
+            "Unable to submit your inquiry right now. Please retry or message us directly on WhatsApp.",
+        );
+        return;
+      }
+
+      setSubmittedData(values);
+    } catch {
+      setSubmitError(
+        "Network error while sending your inquiry. Please retry or message us directly on WhatsApp.",
+      );
+    }
   };
 
-  const buildSubmittedWhatsAppUrl = (data: ContactFormValues): string => {
+  const buildSubmittedWhatsAppUrl = (data: LeadFormValues): string => {
     const message = [
       `Hi VW Dynamics, I'd like to discuss a project.`,
       `Name: ${data.name}`,
@@ -88,6 +99,7 @@ export function Contact() {
 
   const handleReset = () => {
     setSubmittedData(null);
+    setSubmitError(null);
     reset();
   };
 
@@ -138,6 +150,18 @@ export function Contact() {
 
             <div className="border-hairline-light mt-12 space-y-4 border-t pt-8 text-sm">
               <div className="flex items-center gap-3">
+                <Phone
+                  className="text-muted-zinc h-4 w-4 shrink-0"
+                  aria-hidden="true"
+                />
+                <a
+                  href={SITE_CONFIG.phoneHref}
+                  className="font-medium text-black underline decoration-zinc-300 underline-offset-4 transition-colors hover:decoration-black"
+                >
+                  {SITE_CONFIG.phone}
+                </a>
+              </div>
+              <div className="flex items-center gap-3">
                 <Mail
                   className="text-muted-zinc h-4 w-4 shrink-0"
                   aria-hidden="true"
@@ -178,15 +202,16 @@ export function Contact() {
 
                     <div>
                       <p className="text-muted-zinc text-[11px] font-semibold tracking-[0.14em] uppercase">
-                        Inquiry Prepared
+                        Inquiry Received
                       </p>
                       <h3 className="mt-2 text-2xl font-bold tracking-[-0.02em] text-black">
                         Thank you, {submittedData.name}.
                       </h3>
                       <p className="text-muted-zinc mt-2 text-sm leading-relaxed">
-                        Your project brief is formatted and ready. Send it
-                        directly to our WhatsApp engineering line for the
-                        fastest response, or email us at {SITE_CONFIG.email}.
+                        Your project brief has been saved for our engineering
+                        team. You can also send this brief directly on WhatsApp
+                        for an immediate reply, or email us at{" "}
+                        {SITE_CONFIG.email}.
                       </p>
                     </div>
 
@@ -219,7 +244,7 @@ export function Contact() {
                         className="group hover:bg-charcoal inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-full bg-black px-6 text-sm font-semibold tracking-tight text-white transition-colors"
                       >
                         <MessageSquare className="h-4 w-4" aria-hidden="true" />
-                        <span>Send Brief on WhatsApp</span>
+                        <span>Also Send on WhatsApp</span>
                         <ArrowUpRight
                           className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                           aria-hidden="true"
@@ -230,7 +255,7 @@ export function Contact() {
                         onClick={handleReset}
                         className="border-hairline-light hover:bg-surface-light inline-flex h-12 cursor-pointer items-center justify-center rounded-full border bg-white px-5 text-xs font-semibold tracking-tight text-black transition-colors"
                       >
-                        Edit Inquiry
+                        Send Another Inquiry
                       </button>
                     </div>
                   </motion.div>
@@ -381,16 +406,86 @@ export function Contact() {
                       ) : null}
                     </div>
 
+                    {submitError ? (
+                      <div
+                        role="alert"
+                        className="bg-surface-light/80 flex flex-col gap-2.5 rounded-xl border border-black p-3.5 text-xs text-black sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <div className="flex items-start gap-2">
+                          <AlertCircle
+                            className="mt-0.5 h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="leading-relaxed font-medium">
+                            {submitError}
+                          </span>
+                        </div>
+                        <a
+                          href={SITE_CONFIG.getWhatsAppUrl()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1 font-semibold underline decoration-zinc-400 underline-offset-4 hover:decoration-black"
+                        >
+                          <span>Chat on WhatsApp</span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </div>
+                    ) : null}
+
+                    {submitError ? (
+                      <div
+                        role="alert"
+                        className="border-black bg-surface-light/80 flex flex-col gap-2.5 rounded-xl border p-3.5 text-xs text-black sm:flex-row sm:items-center sm:justify-between"
+                      >
+                        <div className="flex items-start gap-2">
+                          <AlertCircle
+                            className="mt-0.5 h-4 w-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="leading-relaxed font-medium">
+                            {submitError}
+                          </span>
+                        </div>
+                        <a
+                          href={SITE_CONFIG.getWhatsAppUrl()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1 font-semibold underline decoration-zinc-400 underline-offset-4 hover:decoration-black"
+                        >
+                          <span>Chat on WhatsApp</span>
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </div>
+                    ) : null}
+
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="group hover:bg-charcoal inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-black px-6 text-sm font-semibold tracking-tight text-white transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none disabled:opacity-50"
+                      className="group hover:bg-charcoal inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-black px-6 text-sm font-semibold tracking-tight text-white transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
                     >
-                      <span>Book a Free Demo &amp; Scope Call</span>
-                      <ArrowRight
-                        className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
+                      {isSubmitting ? (
+                        <>
+                          <Loader2
+                            className="h-4 w-4 animate-spin"
+                            aria-hidden="true"
+                          />
+                          <span>Sending...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Book a Free Demo &amp; Scope Call</span>
+                          <ArrowRight
+                            className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </>
+                      )}
                     </button>
                   </motion.form>
                 )}

@@ -3,6 +3,8 @@ export interface SiteConfig {
   tagline: string;
   description: string;
   whatsappNumber: string;
+  phone: string;
+  phoneHref: string;
   email: string;
   location: string;
   navLinks: ReadonlyArray<{
@@ -20,8 +22,10 @@ export const SITE_CONFIG: SiteConfig = {
   tagline: "Software & Digital Systems",
   description:
     "Custom websites, CRMs, and scalable web applications engineered for growing businesses.",
-  whatsappNumber: "919999999999",
-  email: "contact@vwdynamics.com",
+  whatsappNumber: "919039467289",
+  phone: "+91 90394 67289",
+  phoneHref: "tel:+919039467289",
+  email: "vedanshwagh1@gmail.com",
   location: "Indore, India · Serving Clients Worldwide",
   navLinks: [
     { label: "Solutions", href: "#solutions" },

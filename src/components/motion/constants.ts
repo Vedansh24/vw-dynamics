@@ -8,5 +8,5 @@ export const DURATION = {
 
 export const VIEWPORT = {
   once: true,
-  amount: 0.2,
+  amount: "some",
 } as const;

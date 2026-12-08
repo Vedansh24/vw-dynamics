@@ -17,6 +17,14 @@ import { useRef } from "react";
 import { EASE_ARCHITECTURAL } from "@/components/motion/constants";
 import { MaskedReveal } from "@/components/motion/MaskedReveal";
 
+const TICKER_ITEMS = [
+  "BUILT FOR SPEED & SCALE",
+  "MOBILE-FIRST ENGINEERING",
+  "CUSTOM ADMIN DASHBOARDS",
+  "WHATSAPP & LEAD INTEGRATIONS",
+  "DIRECT ENGINEERING TEAM",
+] as const;
+
 const SIDEBAR_ITEMS = [
   { label: "Overview", icon: LayoutDashboard, active: true },
   { label: "Properties", icon: Building2, active: false },
@@ -57,22 +65,51 @@ export function Hero() {
   const y = useTransform(scrollYProgress, [0, 1], [28, 0]);
 
   return (
-    <section className="bg-stark-white text-pitch-black relative pt-28 pb-28 md:pt-36 md:pb-36">
+    <section className="bg-stark-white text-pitch-black relative pt-16 pb-28 md:pb-36">
+      {/* Slim Monochrome Ticker Banner below fixed Navbar */}
+      <div
+        aria-label="Engineering capabilities ticker"
+        className="group relative mb-12 w-full overflow-x-hidden bg-black py-2.5 text-white sm:mb-16"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-linear-to-r from-black to-transparent sm:w-24"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-linear-to-l from-black to-transparent sm:w-24"
+        />
+
+        <div className="animate-ticker-marquee flex w-max group-hover:[animation-play-state:paused] hover:[animation-play-state:paused]">
+          {[0, 1].map((halfIndex) => (
+            <div
+              key={halfIndex}
+              aria-hidden={halfIndex === 1}
+              className="flex shrink-0 items-center text-[11px] font-medium tracking-[0.18em] whitespace-nowrap uppercase sm:text-xs"
+            >
+              {[0, 1].map((repeatIndex) =>
+                TICKER_ITEMS.map((item) => (
+                  <span
+                    key={`${halfIndex}-${repeatIndex}-${item}`}
+                    aria-hidden={halfIndex === 0 && repeatIndex === 1}
+                    className="flex items-center"
+                  >
+                    <span className="px-5 sm:px-7">{item}</span>
+                    <span aria-hidden="true" className="text-zinc-500">
+                      •
+                    </span>
+                  </span>
+                )),
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         {/* Opening Copy Choreography — completes under 0.8s */}
         <div className="max-w-4xl">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: EASE_ARCHITECTURAL }}
-          >
-            <span className="border-hairline-light bg-surface-light text-muted-zinc inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[11px] font-semibold tracking-[0.14em] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-black" />
-              SOFTWARE &amp; DIGITAL SYSTEMS
-            </span>
-          </motion.div>
-
-          <MaskedReveal immediate delay={0.05} duration={0.6} className="mt-6">
+          <MaskedReveal immediate delay={0.05} duration={0.6}>
             <h1 className="text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-black sm:text-6xl lg:text-[4.25rem]">
               We Engineer Custom Websites, CRMs &amp; Digital Systems That
               Scale.

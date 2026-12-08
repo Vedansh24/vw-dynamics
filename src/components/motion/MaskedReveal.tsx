@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { motion, useInView } from "framer-motion";
+import { useRef, type ReactNode } from "react";
 import { DURATION, EASE_ARCHITECTURAL, VIEWPORT } from "./constants";
 import { cn } from "@/lib/utils";
 
@@ -22,6 +22,10 @@ export function MaskedReveal({
   duration = DURATION.base,
   immediate = false,
 }: MaskedRevealProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, VIEWPORT);
+  const shouldReveal = immediate || isInView;
+
   const transition = {
     duration,
     delay,
@@ -29,27 +33,15 @@ export function MaskedReveal({
   };
 
   return (
-    <div className={cn("overflow-hidden", className)}>
-      {immediate ? (
-        <motion.div
-          initial={{ y: "100%" }}
-          animate={{ y: "0%" }}
-          transition={transition}
-          className={cn("will-change-transform", contentClassName)}
-        >
-          {children}
-        </motion.div>
-      ) : (
-        <motion.div
-          initial={{ y: "100%" }}
-          whileInView={{ y: "0%" }}
-          viewport={VIEWPORT}
-          transition={transition}
-          className={cn("will-change-transform", contentClassName)}
-        >
-          {children}
-        </motion.div>
-      )}
+    <div ref={containerRef} className={cn("overflow-hidden", className)}>
+      <motion.div
+        initial={{ y: "100%" }}
+        animate={shouldReveal ? { y: "0%" } : { y: "100%" }}
+        transition={transition}
+        className={cn("will-change-transform", contentClassName)}
+      >
+        {children}
+      </motion.div>
     </div>
   );
 }

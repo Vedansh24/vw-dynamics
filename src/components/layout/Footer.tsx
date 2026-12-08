@@ -41,6 +41,14 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5 text-sm">
                 <li>
                   <a
+                    href={SITE_CONFIG.phoneHref}
+                    className="text-zinc-300 transition-colors hover:text-white"
+                  >
+                    {SITE_CONFIG.phone}
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={`mailto:${SITE_CONFIG.email}`}
                     className="text-zinc-300 transition-colors hover:text-white"
                   >
