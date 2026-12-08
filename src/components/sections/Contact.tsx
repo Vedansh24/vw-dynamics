@@ -438,7 +438,7 @@ export function Contact() {
                     {submitError ? (
                       <div
                         role="alert"
-                        className="border-black bg-surface-light/80 flex flex-col gap-2.5 rounded-xl border p-3.5 text-xs text-black sm:flex-row sm:items-center sm:justify-between"
+                        className="bg-surface-light/80 flex flex-col gap-2.5 rounded-xl border border-black p-3.5 text-xs text-black sm:flex-row sm:items-center sm:justify-between"
                       >
                         <div className="flex items-start gap-2">
                           <AlertCircle
