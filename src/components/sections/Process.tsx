@@ -79,7 +79,7 @@ export function Process() {
           {/* Left Sticky Header */}
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28">
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-zinc-500 uppercase">
+              <p className="text-[11px] font-semibold tracking-[0.14em] text-zinc-400 uppercase">
                 03 / Engineering Process
               </p>
               <MaskedReveal className="mt-4">
@@ -140,7 +140,7 @@ export function Process() {
                       <span
                         className={cn(
                           "font-mono text-sm font-semibold tracking-wider transition-colors duration-300",
-                          isActive ? "text-white" : "text-[#52525B]",
+                          isActive ? "text-white" : "text-zinc-500",
                         )}
                       >
                         {step.index}

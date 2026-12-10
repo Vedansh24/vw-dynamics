@@ -19,14 +19,14 @@ const DEFAULT_WHATSAPP_MESSAGE =
 
 export const SITE_CONFIG: SiteConfig = {
   name: "VW Dynamics",
-  tagline: "Software & Digital Systems",
+  tagline: "Websites & CRM Software",
   description:
-    "Custom websites, CRMs, and scalable web applications engineered for growing businesses.",
+    "We build websites and CRM software that keep your enquiries and follow-ups in one place.",
   whatsappNumber: "919039467289",
   phone: "+91 90394 67289",
   phoneHref: "tel:+919039467289",
   email: "vedanshwagh1@gmail.com",
-  location: "Indore, India · Serving Clients Worldwide",
+  location: "Indore, India · Working with clients online",
   navLinks: [
     { label: "Solutions", href: "#solutions" },
     { label: "Work", href: "#work" },

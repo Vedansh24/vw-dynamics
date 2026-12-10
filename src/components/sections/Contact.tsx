@@ -106,7 +106,7 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="bg-stark-white text-pitch-black relative scroll-mt-16 pt-10 pb-24 md:pt-12 md:pb-32"
+      className="bg-stark-white text-pitch-black relative scroll-mt-16 pt-24 pb-24 md:pt-32 md:pb-32"
     >
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <HairlineDivider className="mb-16 md:mb-24" />
@@ -121,14 +121,13 @@ export function Contact() {
 
               <MaskedReveal className="mt-4">
                 <h2 className="text-3xl leading-[1.08] font-bold tracking-[-0.03em] text-black sm:text-5xl">
-                  Ready to build something built to last?
+                  Let’s talk about your business.
                 </h2>
               </MaskedReveal>
 
               <p className="text-muted-zinc mt-5 max-w-md text-sm leading-relaxed sm:text-base">
-                Share your workflow or business goals. You will speak directly
-                with our lead engineering team to scope architecture, timeline,
-                and fixed milestones.
+                Tell us what you need. We’ll discuss your requirements, timeline and
+                cost with you directly.
               </p>
 
               <div className="mt-8">
@@ -210,7 +209,7 @@ export function Contact() {
                       <p className="text-muted-zinc mt-2 text-sm leading-relaxed">
                         Your project brief has been saved for our engineering
                         team. You can also send this brief directly on WhatsApp
-                        for an immediate reply, or email us at{" "}
+                        for a quicker reply, or email us at{" "}
                         {SITE_CONFIG.email}.
                       </p>
                     </div>
@@ -405,35 +404,6 @@ export function Contact() {
                         </p>
                       ) : null}
                     </div>
-
-                    {submitError ? (
-                      <div
-                        role="alert"
-                        className="bg-surface-light/80 flex flex-col gap-2.5 rounded-xl border border-black p-3.5 text-xs text-black sm:flex-row sm:items-center sm:justify-between"
-                      >
-                        <div className="flex items-start gap-2">
-                          <AlertCircle
-                            className="mt-0.5 h-4 w-4 shrink-0"
-                            aria-hidden="true"
-                          />
-                          <span className="leading-relaxed font-medium">
-                            {submitError}
-                          </span>
-                        </div>
-                        <a
-                          href={SITE_CONFIG.getWhatsAppUrl()}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex shrink-0 items-center gap-1 font-semibold underline decoration-zinc-400 underline-offset-4 hover:decoration-black"
-                        >
-                          <span>Chat on WhatsApp</span>
-                          <ArrowUpRight
-                            className="h-3.5 w-3.5"
-                            aria-hidden="true"
-                          />
-                        </a>
-                      </div>
-                    ) : null}
 
                     {submitError ? (
                       <div

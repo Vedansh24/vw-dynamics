@@ -76,8 +76,8 @@ export const projects: Project[] = [
     wireframe: "healthcare",
     metrics: [
       { label: "Booking Flow", value: "3-Step" },
-      { label: "Slot Conflicts", value: "Zero" },
-      { label: "Mobile UX", value: "First-Class" },
+      { label: "Slot Booking", value: "Real-Time" },
+      { label: "Design", value: "Mobile-First" },
     ],
     image: "/images/medimeet.png",
   },
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     wireframe: "saas",
     metrics: [
       { label: "Architecture", value: "Multi-Tenant" },
-      { label: "Workspace Speed", value: "Sub-100ms" },
+      { label: "Workflow", value: "Task Boards" },
       { label: "Deployment", value: "Private Cloud" },
     ],
     image: "/images/flowforge.png",

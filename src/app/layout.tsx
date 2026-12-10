@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: `${SITE_CONFIG.name} | ${SITE_CONFIG.tagline}`,
     description: SITE_CONFIG.description,
     siteName: SITE_CONFIG.name,
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {

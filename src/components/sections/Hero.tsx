@@ -18,11 +18,11 @@ import { EASE_ARCHITECTURAL } from "@/components/motion/constants";
 import { MaskedReveal } from "@/components/motion/MaskedReveal";
 
 const TICKER_ITEMS = [
-  "BUILT FOR SPEED & SCALE",
-  "MOBILE-FIRST ENGINEERING",
-  "CUSTOM ADMIN DASHBOARDS",
+  "FAST, MOBILE-FRIENDLY WEBSITES",
+  "CUSTOM CRM FOR YOUR TEAM",
+  "EASY-TO-USE DASHBOARDS",
   "WHATSAPP & LEAD INTEGRATIONS",
-  "DIRECT ENGINEERING TEAM",
+  "TALK DIRECTLY TO THE BUILDERS",
 ] as const;
 
 const SIDEBAR_ITEMS = [
@@ -111,16 +111,14 @@ export function Hero() {
         <div className="max-w-4xl">
           <MaskedReveal immediate delay={0.05} duration={0.6}>
             <h1 className="text-4xl leading-[1.05] font-bold tracking-[-0.03em] text-black sm:text-6xl lg:text-[4.25rem]">
-              We Engineer Custom Websites, CRMs &amp; Digital Systems That
-              Scale.
-            </h1>
+              Websites and CRMs that help your business win more clients.
+              </h1>
           </MaskedReveal>
 
           <MaskedReveal immediate delay={0.12} duration={0.55} className="mt-6">
             <p className="text-muted-zinc max-w-2xl text-base leading-relaxed sm:text-lg lg:text-xl">
-              From high-converting property portals to healthcare booking
-              platforms, VW Dynamics builds fast, reliable software tailored to
-              your workflow.
+              VW Dynamics builds your website and the system behind it, so every
+              enquiry, follow-up and booking stays in one place.
             </p>
           </MaskedReveal>
 
@@ -138,7 +136,7 @@ export function Hero() {
               href="#contact"
               className="group hover:bg-charcoal inline-flex h-12 items-center gap-2.5 rounded-full bg-black px-6 text-sm font-semibold tracking-tight text-white transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none"
             >
-              <span>Start a Project</span>
+              <span>Book a Free Demo</span>
               <ArrowRight
                 className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
                 aria-hidden="true"
@@ -148,7 +146,7 @@ export function Hero() {
               href="#work"
               className="border-hairline-light hover:bg-surface-light inline-flex h-12 items-center gap-2 rounded-full border bg-white px-6 text-sm font-semibold tracking-tight text-black transition-colors duration-200 hover:border-zinc-400 focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 focus-visible:outline-none"
             >
-              <span>View Selected Work</span>
+              <span>See Our Work</span>
             </a>
           </motion.div>
         </div>
@@ -174,7 +172,7 @@ export function Hero() {
                 </div>
                 <div className="text-muted-zinc hidden items-center gap-1.5 text-[11px] font-medium sm:flex">
                   <span className="h-1.5 w-1.5 rounded-full bg-black" />
-                  <span>Live Telemetry</span>
+                  <span>Sample Data</span>
                 </div>
               </div>
 
@@ -256,24 +254,24 @@ export function Hero() {
                     </div>
                     <div className="border-hairline-light bg-surface-light/60 rounded-xl border p-4">
                       <p className="text-muted-zinc text-[11px] font-medium">
-                        Webhook Routing SLA
+                        New Leads Today
                       </p>
                       <p className="mt-1.5 text-2xl font-bold tracking-tight text-black tabular-nums">
-                        &lt; 25s
+                        8
                       </p>
                       <p className="text-muted-zinc mt-1 text-[11px]">
-                        Instant WhatsApp dispatch
+                        From website and portals
                       </p>
                     </div>
                     <div className="border-hairline-light bg-surface-light/60 rounded-xl border p-4">
                       <p className="text-muted-zinc text-[11px] font-medium">
-                        System Uptime
+                        Follow-ups Due
                       </p>
                       <p className="mt-1.5 text-2xl font-bold tracking-tight text-black tabular-nums">
-                        99.98%
+                        12
                       </p>
                       <p className="text-muted-zinc mt-1 text-[11px]">
-                        SSL &amp; automated backups
+                        Scheduled for today
                       </p>
                     </div>
                   </div>

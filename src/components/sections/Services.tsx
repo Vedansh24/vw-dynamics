@@ -23,11 +23,11 @@ const SERVICES: ServiceItem[] = [
     index: "01",
     title: "Custom Business Websites & Portals",
     description:
-      "Mobile-first, SEO-ready platforms built for speed and lead conversion.",
+      "Fast websites that look good on phones and turn visitors into enquiries.",
     deliverables: [
-      "App Router architecture",
-      "Technical SEO & OpenGraph",
-      "Sub-second mobile performance",
+      "Designed for mobile first",
+      "Search and link-preview setup",
+      "Quick page loading",
     ],
     icon: Globe,
   },
@@ -35,11 +35,11 @@ const SERVICES: ServiceItem[] = [
     index: "02",
     title: "Custom CRMs & Admin Dashboards",
     description:
-      "Role-based internal tools to manage inventory, leads, staff, and daily operations.",
+      "One place to manage your listings, leads, staff and daily work.",
     deliverables: [
-      "Role-scoped access control",
+      "Separate access for each role",
       "Pipeline & inventory tracking",
-      "Audit logs & analytics",
+      "Activity history and reports",
     ],
     icon: LayoutGrid,
   },
@@ -47,10 +47,10 @@ const SERVICES: ServiceItem[] = [
     index: "03",
     title: "Automation & Portal Integrations",
     description:
-      "Automated lead webhooks, brand watermarking, and 1-click WhatsApp workflows.",
+      "Leads arrive automatically, photos carry your brand, and sharing takes one click.",
     deliverables: [
-      "Real-time webhook routing",
-      "On-the-fly image watermarking",
+      "Automatic lead capture",
+      "Automatic photo watermarks",
       "1-click WhatsApp list sharing",
     ],
     icon: Webhook,
@@ -59,11 +59,11 @@ const SERVICES: ServiceItem[] = [
     index: "04",
     title: "Full-Cycle Deployment & AMC",
     description:
-      "Cloud architecture, custom domains, SSL security, and ongoing support.",
+      "Hosting, your own domain, security and ongoing support.",
     deliverables: [
-      "Zero-downtime deployments",
-      "Domain, DNS & SSL hardening",
-      "Predictable retainer maintenance",
+      "Updates without interruption",
+      "Domain and security setup",
+      "Fixed-fee annual maintenance",
     ],
     icon: Server,
   },
@@ -150,18 +150,17 @@ export function Services() {
       <div className="mx-auto max-w-6xl px-6 md:px-10">
         <div className="flex flex-col justify-between gap-6 border-b border-zinc-800 pb-12 md:flex-row md:items-end">
           <div className="max-w-2xl">
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-zinc-500 uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.14em] text-zinc-400 uppercase">
               01 / Solutions
             </p>
             <MaskedReveal className="mt-4">
               <h2 className="text-3xl leading-[1.1] font-bold tracking-[-0.03em] text-white sm:text-5xl">
-                Software Built Around How Your Business Actually Operates.
+                Software built around the way you work.
               </h2>
             </MaskedReveal>
           </div>
           <p className="max-w-sm text-sm leading-relaxed text-zinc-400">
-            No bloated templates or stitched-together plugins. Every system is
-            architected cleanly from database schema to user interface.
+            No bloated templates or stitched-together plugins. Every system is built around your process.
           </p>
         </div>
 

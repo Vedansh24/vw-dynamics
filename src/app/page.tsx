@@ -15,10 +15,10 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <TrustStrip />
         <Services />
         <CaseStudies />
         <Process />
-        <TrustStrip />
         <Contact />
       </main>
       <Footer />
