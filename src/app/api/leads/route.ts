@@ -24,12 +24,13 @@ export async function POST(request: Request) {
     );
   }
 
+  // Set GOOGLE_SHEETS_WEBHOOK_URL in your hosting settings.
   const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL?.trim();
   if (!webhookUrl) {
     return NextResponse.json(
       {
         error:
-          "Lead capture service is not configured. Missing GOOGLE_SHEETS_WEBHOOK_URL.",
+          "We could not send your inquiry. Please message us on WhatsApp.",
       },
       { status: 500 },
     );
@@ -48,7 +49,7 @@ export async function POST(request: Request) {
     if (!response.ok) {
       return NextResponse.json(
         {
-          error: `Unable to submit your inquiry right now (upstream status ${response.status}).`,
+          error: "Unable to submit your inquiry right now. Please message us on WhatsApp.",
         },
         { status: 500 },
       );

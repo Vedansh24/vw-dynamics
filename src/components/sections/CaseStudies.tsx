@@ -226,7 +226,7 @@ function StackingProjectCard({
 
   return (
     <div
-      className="sticky"
+      className="md:sticky"
       style={{
         top: `calc(6rem + ${idx * 16}px)`,
         zIndex: idx + 1,
